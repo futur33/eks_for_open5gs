@@ -47,7 +47,7 @@ Terraform will perform the following actions:
           - "capacity_type"             = "SPOT"
           - "disk_size"                 = "50"
           - "iam_role_arn"              = "arn:aws:iam::123456789123:role/test-eks-mwIwsvui20210527220853611600000009"
-          - "instance_types"            = "t3.large"
+          - "instance_types"            = "t3.micro"
           - "key_name"                  = ""
           - "node_group_name"           = "test-eks-mwIwsvui-example"
           - "source_security_group_ids" = ""

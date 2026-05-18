@@ -54,7 +54,7 @@ module "eks" {
   # Shown just for connection between cluster and Karpenter sub-module below
   eks_managed_node_groups = {
     initial = {
-      instance_types = ["t3.medium"]
+      instance_types = ["t3.micro"]
 
       min_size     = 1
       max_size     = 3

@@ -30,10 +30,10 @@ data "aws_ecrpublic_authorization_token" "token" {
 
 locals {
   name   = "ex-${basename(path.cwd)}"
-  region = "eu-west-1"
+  region = "eu-central-1"
 
   vpc_cidr = "10.0.0.0/16"
-  azs      = slice(data.aws_availability_zones.available.names, 0, 3)
+  azs      = slice(data.aws_availability_zones.available.names, 0, 1)
 
   tags = {
     Example    = local.name
@@ -80,7 +80,7 @@ module "eks" {
   eks_managed_node_groups = {
     karpenter = {
       ami_type       = "BOTTLEROCKET_x86_64"
-      instance_types = ["m5.large"]
+      instance_types = ["t3.micro"]
 
       min_size     = 2
       max_size     = 3

@@ -34,7 +34,7 @@ module "eks_managed_node_group" {
   max_size     = 10
   desired_size = 1
 
-  instance_types = ["t3.large"]
+  instance_types = ["t3.micro"]
   capacity_type  = "SPOT"
 
   labels = {

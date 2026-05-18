@@ -2,7 +2,6 @@
 
 Terraform module which creates Amazon EKS (Kubernetes) resources
 
-[![SWUbanner](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/banner2-direct.svg)](https://github.com/vshymanskyy/StandWithUkraine/blob/main/docs/README.md)
 
 ## [Documentation](https://github.com/terraform-aws-modules/terraform-aws-eks/blob/master/docs)
 
@@ -174,7 +173,7 @@ module "eks" {
     example = {
       # Starting on 1.30, AL2023 is the default AMI type for EKS managed node groups
       ami_type       = "AL2023_x86_64_STANDARD"
-      instance_types = ["m5.xlarge"]
+      instance_types = ["t3.micro"]
 
       min_size     = 2
       max_size     = 10
@@ -345,7 +344,7 @@ module "eks" {
       # The EKS AL2023 NVIDIA AMI provides all of the necessary components
       # for accelerated workloads w/ EFA
       ami_type       = "AL2023_x86_64_NVIDIA"
-      instance_types = ["p5.48xlarge"]
+      instance_types = ["t3.micro"]
 
       # Exposes all EFA interfaces on the launch template created by the node group(s)
       # This would expose all 32 EFA interfaces for the p5.48xlarge instance type

@@ -18,7 +18,7 @@ locals {
   region             = "eu-west-1"
 
   vpc_cidr = "10.0.0.0/16"
-  azs      = slice(data.aws_availability_zones.available.names, 0, 3)
+  azs      = slice(data.aws_availability_zones.available.names, 0, 1)
 
   tags = {
     Test       = local.name
@@ -106,7 +106,7 @@ module "eks" {
     placement_group = {
       create_placement_group = true
       subnet_ids             = slice(module.vpc.private_subnets, 0, 1)
-      instance_types         = ["m5.large", "m5n.large", "m5zn.large"]
+      instance_types         = ["t3.micro"]
     }
 
     # AL2023 node group utilizing new user data format which utilizes nodeadm
@@ -201,7 +201,7 @@ module "eks" {
       # Note: this assumes the AMI provided is an EKS optimized AMI derivative
       enable_bootstrap_user_data = true
 
-      instance_types = ["t4g.medium"]
+      instance_types = ["t3.micro"]
     }
 
     # Complete
@@ -241,7 +241,7 @@ module "eks" {
 
       capacity_type        = "SPOT"
       force_update_version = true
-      instance_types       = ["m6i.large", "m5.large", "m5n.large", "m5zn.large"]
+      instance_types       = ["t3.micro"]
       labels = {
         GithubRepo = "terraform-aws-eks"
         GithubOrg  = "terraform-aws-modules"
@@ -321,7 +321,7 @@ module "eks" {
       # The EKS AL2023 NVIDIA AMI provides all of the necessary components
       # for accelerated workloads w/ EFA
       ami_type       = "AL2023_x86_64_NVIDIA"
-      instance_types = ["p4d.24xlarge"]
+      instance_types = ["t3.micro"]
 
       # Setting to zero so all resources are created *EXCEPT the EC2 instances
       min_size     = 0

@@ -28,7 +28,7 @@ locals {
   region = "us-east-1" # will need to match where your AWS Identity Center is configured
 
   vpc_cidr = "10.0.0.0/16"
-  azs      = slice(data.aws_availability_zones.available.names, 0, 3)
+  azs      = slice(data.aws_availability_zones.available.names, 0, 1)
 
   tags = {
     Test       = local.name

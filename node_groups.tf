@@ -227,7 +227,7 @@ resource "aws_security_group_rule" "node" {
 module "fargate_profile" {
   source = "./modules/fargate-profile"
 
-  for_each = var.create && !local.create_outposts_local_cluster && var.fargate_profiles != null ? var.fargate_profiles : {}
+  for_each = var.create && ! local.create_outposts_local_cluster && var.fargate_profiles != null ? var.fargate_profiles : {}
 
   create = each.value.create
 
@@ -272,7 +272,7 @@ module "fargate_profile" {
 module "eks_managed_node_group" {
   source = "./modules/eks-managed-node-group"
 
-  for_each = var.create && !local.create_outposts_local_cluster && var.eks_managed_node_groups != null ? var.eks_managed_node_groups : {}
+  for_each = var.create && ! local.create_outposts_local_cluster && var.eks_managed_node_groups != null ? var.eks_managed_node_groups : {}
 
   create = each.value.create
 

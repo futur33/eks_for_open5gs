@@ -11,11 +11,11 @@ data "aws_availability_zones" "available" {
 }
 
 locals {
-  name   = "ex-eks-mng"
-  region = "eu-west-1"
+  name   = "major-eks"
+  region = "eu-central-1"
 
   vpc_cidr = "10.0.0.0/16"
-  azs      = slice(data.aws_availability_zones.available.names, 0, 3)
+  azs      = slice(data.aws_availability_zones.available.names, 0, 2)
 
   tags = {
     Example    = local.name

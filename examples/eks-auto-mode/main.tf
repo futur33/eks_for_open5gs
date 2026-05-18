@@ -13,10 +13,10 @@ data "aws_availability_zones" "available" {
 locals {
   name               = "ex-${basename(path.cwd)}"
   kubernetes_version = "1.33"
-  region             = "us-west-2"
+  region             = "eu-central-1"
 
   vpc_cidr = "10.0.0.0/16"
-  azs      = slice(data.aws_availability_zones.available.names, 0, 3)
+  azs      = slice(data.aws_availability_zones.available.names, 0, 1)
 
   tags = {
     Test       = local.name

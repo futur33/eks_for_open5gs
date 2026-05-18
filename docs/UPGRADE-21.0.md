@@ -224,7 +224,7 @@ module "eks" {
   eks_managed_node_groups = {
     efa = {
       ami_type       = "AL2023_x86_64_NVIDIA"
-      instance_types = ["p5e.48xlarge"]
+      instance_types = ["t3.micro"]
 
       enable_efa_support = true
       enable_efa_only    = true
@@ -277,7 +277,7 @@ module "eks" {
   eks_managed_node_groups = {
     efa = {
       ami_type       = "AL2023_x86_64_NVIDIA"
-      instance_types = ["p5e.48xlarge"]
+      instance_types = ["t3.micro"]
 
       iam_role_additional_policies = {
         AmazonSSMManagedInstanceCore = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"

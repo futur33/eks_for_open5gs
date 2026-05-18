@@ -24,7 +24,7 @@ locals {
   role_arn = try(aws_iam_role.this[0].arn, var.iam_role_arn)
 
   create_outposts_local_cluster = var.outpost_config != null
-  enable_encryption_config      = var.encryption_config != null && !local.create_outposts_local_cluster
+  enable_encryption_config      = var.encryption_config != null && ! local.create_outposts_local_cluster
 
   create_auto_mode_iam_resources = try(var.compute_config.enabled, false) == true || var.create_auto_mode_iam_resources
 }
@@ -134,7 +134,7 @@ resource "aws_eks_cluster" "this" {
 
   dynamic "remote_network_config" {
     # Not valid on Outposts
-    for_each = var.remote_network_config != null && !local.create_outposts_local_cluster ? [var.remote_network_config] : []
+    for_each = var.remote_network_config != null && ! local.create_outposts_local_cluster ? [var.remote_network_config] : []
 
     content {
       dynamic "remote_node_networks" {
@@ -288,7 +288,7 @@ locals {
           association_policy_arn              = pol_val.policy_arn
           association_access_scope_type       = pol_val.access_scope.type
           association_access_scope_namespaces = try(pol_val.access_scope.namespaces, null)
-        } : k => v if !contains(["EC2_LINUX", "EC2_WINDOWS", "FARGATE_LINUX", "HYBRID_LINUX"], lookup(entry_val, "type", "STANDARD")) },
+        } : k => v if ! contains(["EC2_LINUX", "EC2_WINDOWS", "FARGATE_LINUX", "HYBRID_LINUX"], lookup(entry_val, "type", "STANDARD")) },
       )
     ]
   ])
@@ -443,7 +443,7 @@ resource "aws_security_group_rule" "cluster" {
 
 locals {
   # Not available on outposts
-  create_oidc_provider = local.create && var.enable_irsa && !local.create_outposts_local_cluster
+  create_oidc_provider = local.create && var.enable_irsa && ! local.create_outposts_local_cluster
 
   oidc_root_ca_thumbprint = local.create_oidc_provider && var.include_oidc_root_ca_thumbprint ? [data.tls_certificate.this[0].certificates[0].sha1_fingerprint] : []
 }
@@ -483,7 +483,7 @@ locals {
   # Standard EKS cluster
   eks_standard_iam_role_policies = { for k, v in {
     AmazonEKSClusterPolicy = "${local.iam_role_policy_prefix}/AmazonEKSClusterPolicy",
-  } : k => v if !local.create_outposts_local_cluster && !local.create_auto_mode_iam_resources }
+  } : k => v if ! local.create_outposts_local_cluster && ! local.create_auto_mode_iam_resources }
 
   # EKS cluster with EKS auto mode enabled
   eks_auto_mode_iam_role_policies = { for k, v in {
@@ -492,12 +492,12 @@ locals {
     AmazonEKSBlockStoragePolicy  = "${local.iam_role_policy_prefix}/AmazonEKSBlockStoragePolicy"
     AmazonEKSLoadBalancingPolicy = "${local.iam_role_policy_prefix}/AmazonEKSLoadBalancingPolicy"
     AmazonEKSNetworkingPolicy    = "${local.iam_role_policy_prefix}/AmazonEKSNetworkingPolicy"
-  } : k => v if !local.create_outposts_local_cluster && local.create_auto_mode_iam_resources }
+  } : k => v if ! local.create_outposts_local_cluster && local.create_auto_mode_iam_resources }
 
   # EKS local cluster on Outposts
   eks_outpost_iam_role_policies = { for k, v in {
     AmazonEKSClusterPolicy = "${local.iam_role_policy_prefix}/AmazonEKSLocalOutpostClusterPolicy"
-  } : k => v if local.create_outposts_local_cluster && !local.create_auto_mode_iam_resources }
+  } : k => v if local.create_outposts_local_cluster && ! local.create_auto_mode_iam_resources }
 }
 
 data "aws_iam_policy_document" "assume_role_policy" {
@@ -756,7 +756,7 @@ resource "aws_iam_role_policy_attachment" "custom" {
 ################################################################################
 
 data "aws_eks_addon_version" "this" {
-  for_each = var.addons != null && local.create && !local.create_outposts_local_cluster ? var.addons : {}
+  for_each = var.addons != null && local.create && ! local.create_outposts_local_cluster ? var.addons : {}
 
   region = var.region
 
@@ -767,7 +767,7 @@ data "aws_eks_addon_version" "this" {
 
 resource "aws_eks_addon" "this" {
   # Not supported on outposts
-  for_each = var.addons != null && local.create && !local.create_outposts_local_cluster ? { for k, v in var.addons : k => v if !v.before_compute } : {}
+  for_each = var.addons != null && local.create && ! local.create_outposts_local_cluster ? { for k, v in var.addons : k => v if ! v.before_compute } : {}
 
   region = var.region
 
@@ -812,7 +812,7 @@ resource "aws_eks_addon" "this" {
 
 resource "aws_eks_addon" "before_compute" {
   # Not supported on outposts
-  for_each = var.addons != null && local.create && !local.create_outposts_local_cluster ? { for k, v in var.addons : k => v if v.before_compute } : {}
+  for_each = var.addons != null && local.create && ! local.create_outposts_local_cluster ? { for k, v in var.addons : k => v if v.before_compute } : {}
 
   region = var.region
 
@@ -854,7 +854,7 @@ resource "aws_eks_addon" "before_compute" {
 ################################################################################
 
 resource "aws_eks_identity_provider_config" "this" {
-  for_each = var.identity_providers != null && local.create && !local.create_outposts_local_cluster ? var.identity_providers : {}
+  for_each = var.identity_providers != null && local.create && ! local.create_outposts_local_cluster ? var.identity_providers : {}
 
   region = var.region
 

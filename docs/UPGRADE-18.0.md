@@ -363,7 +363,7 @@ module "eks" {
       max_capacity     = 10
       desired_capacity = 1
 
-      instance_types = ["t3.large"]
+      instance_types = ["t3.micro"]
       capacity_type  = "SPOT"
 
       update_config = {
@@ -396,7 +396,7 @@ module "eks" {
   worker_groups_launch_template = [
     {
       name                    = "worker-group"
-      override_instance_types = ["m5.large", "m5a.large", "m5d.large", "m5ad.large"]
+      override_instance_types = ["t3.micro"]
       spot_instance_pools     = 4
       asg_max_size            = 5
       asg_desired_capacity    = 2
@@ -466,7 +466,7 @@ module "cluster_after" {
       max_size     = 10
       desired_size = 1
 
-      instance_types = ["t3.large"]
+      instance_types = ["t3.micro"]
       capacity_type  = "SPOT"
 
       update_config = {
@@ -607,7 +607,7 @@ module "cluster_after" {
 +      max_size     = 10
 +      desired_size = 1
 
-       instance_types = ["t3.large"]
+       instance_types = ["t3.micro"]
        capacity_type  = "SPOT"
 
        update_config = {
@@ -642,7 +642,7 @@ module "cluster_after" {
 -  worker_groups_launch_template = [
 -    {
 -      name                    = "worker-group"
--      override_instance_types = ["m5.large", "m5a.large", "m5d.large", "m5ad.large"]
+-      override_instance_types = ["t3.micro"]
 -      spot_instance_pools     = 4
 -      asg_max_size            = 5
 -      asg_desired_capacity    = 2

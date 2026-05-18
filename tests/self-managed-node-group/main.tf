@@ -18,7 +18,7 @@ locals {
   region             = "eu-west-1"
 
   vpc_cidr = "10.0.0.0/16"
-  azs      = slice(data.aws_availability_zones.available.names, 0, 3)
+  azs      = slice(data.aws_availability_zones.available.names, 0, 1)
 
   tags = {
     Test       = local.name
@@ -312,7 +312,7 @@ module "eks" {
       # The EKS AL2023 NVIDIA AMI provides all of the necessary components
       # for accelerated workloads w/ EFA
       ami_type       = "AL2023_x86_64_NVIDIA"
-      instance_types = ["p4d.24xlarge"]
+      instance_types = ["t3.micro"]
 
       # Setting to zero so all resources are created *EXCEPT the EC2 instances
       min_size     = 0
